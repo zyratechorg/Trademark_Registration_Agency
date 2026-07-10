@@ -6,29 +6,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --primary-color: #0A192F;
-  --primary-light: #172A45;
-  --primary-rgb: 10, 25, 47;
+  --primary-color: #0B132B;
+  --primary-light: #1C2541;
+  --primary-rgb: 11, 19, 43;
   --secondary-color: #D4AF37;
   --secondary-light: #F3E5AB;
   --secondary-rgb: 212, 175, 55;
   --accent-gold: #C5A059;
   
-  --bg-color: #FAF9F6;
-  --bg-offset: #F4F3EE;
-  --bg-card: rgba(255, 255, 255, 0.75);
-  --bg-card-hover: rgba(255, 255, 255, 0.9);
-  --border-color: rgba(10, 25, 47, 0.08);
-  --border-card: rgba(255, 255, 255, 0.5);
+  --bg-color: #F8F9FA;
+  --bg-offset: #F1F3F5;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-card-hover: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(11, 19, 43, 0.06);
+  --border-card: rgba(255, 255, 255, 0.4);
   
-  --gradient-primary-start: #0A192F;
-  --gradient-primary-end: #172A45;
+  --gradient-primary-start: #0B132B;
+  --gradient-primary-end: #1C2541;
   
-  --bg-graphic-container: #172A45;
+  --bg-graphic-container: #1C2541;
   
-  --text-primary: #1C2331;
-  --text-secondary: #4A5568;
-  --text-muted: #718096;
+  --text-primary: #1D2A44;
+  --text-secondary: #4E5E7A;
+  --text-muted: #7E8E9F;
   --text-light: #FFFFFF;
   
   --font-headings: 'Outfit', sans-serif;
@@ -72,9 +72,30 @@ body {
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1 {
   font-family: var(--font-headings);
   font-weight: 600;
+  color: var(--primary-color);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: var(--font-headings);
+  font-weight: 500;
+  color: var(--primary-color);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-family: var(--font-headings);
+  font-weight: 400;
+  color: var(--primary-color);
+  letter-spacing: -0.02em;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 400;
   color: var(--primary-color);
   letter-spacing: -0.02em;
 }
@@ -125,33 +146,33 @@ html {
 }
 
 .section-padding {
-  padding-top: 100px;
-  padding-bottom: 100px;
+  padding-top: 120px;
+  padding-bottom: 120px;
 }
 
 @media (max-width: 768px) {
   .section-padding {
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
 }
 
 /* Glassmorphism Cards */
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.08);
   box-shadow: var(--shadow-glass);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   transition: var(--transition-normal);
 }
 
 .glass-card:hover {
   background: var(--bg-card-hover);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-5px);
-  border-color: rgba(212, 175, 55, 0.25);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.12), var(--shadow-lg);
+  transform: translateY(-8px);
+  border-color: rgba(212, 175, 55, 0.35);
 }
 
 /* Premium Buttons */
@@ -693,7 +714,7 @@ html {
 .hero-headline {
   color: var(--text-light);
   font-size: 4rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   margin-bottom: 25px;
 }
@@ -2349,6 +2370,66 @@ select.form-control-premium {
 /* Background utilities */
 .bg-secondary-light {
   background-color: var(--secondary-light) !important;
+}
+
+/* Custom Global Redesign & Layout Overrides */
+section[style*="padding-top: 150px;"],
+section[style*="padding-top: 150px"] {
+  padding-top: 160px !important;
+  padding-bottom: 100px !important;
+}
+
+section[style*="padding-top: 80px;"],
+section[style*="padding-top: 80px"] {
+  padding-top: 120px !important;
+  padding-bottom: 120px !important;
+}
+
+/* Redesign Section Badges & Labels */
+.text-uppercase.fw-bold.text-warning.letter-spacing-1 {
+  font-family: var(--font-headings);
+  font-weight: 600 !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em !important;
+  color: var(--accent-gold) !important;
+  opacity: 0.95;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+/* Refine Section Title Spacing */
+h2.mt-2.text-primary, h2.text-primary, h2.text-white {
+  margin-top: 0 !important;
+  margin-bottom: 24px !important;
+}
+
+/* General Layout tweaks for contemporary corporate presence */
+.hero-illustration {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.4s ease;
+}
+
+.hero-illustration:hover {
+  transform: scale(1.02) translateY(-4px) !important;
+  filter: brightness(1.03);
+}
+
+/* Brand Palette Overrides to resolve Bootstrap Color Inconsistencies */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
 }
 
 

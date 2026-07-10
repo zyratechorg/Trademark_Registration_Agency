@@ -345,6 +345,24 @@
   color: #030712 !important;
 }
 
+/* Dark Mode specific brand color adjustments */
+[data-theme="dark"] .bg-primary {
+  background-color: var(--secondary-color) !important;
+  color: #030712 !important; /* Ensure badge text has high contrast */
+}
+
+[data-theme="dark"] .btn-primary {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+  color: #030712 !important;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #030712 !important;
+}
+
 
 
 

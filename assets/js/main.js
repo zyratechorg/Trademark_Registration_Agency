@@ -531,7 +531,6 @@ function initBrandEstimator() {
   
   if (!scaleSelect || !classSlider || !riskSelect) return;
 
-  const valueDisplay = document.getElementById('estimator-value-val');
   const riskBadge = document.getElementById('estimator-risk-badge');
   const riskDesc = document.getElementById('estimator-risk-desc');
   const recomTier = document.getElementById('estimator-recom-tier');
@@ -545,26 +544,6 @@ function initBrandEstimator() {
     if (sliderVal) {
       sliderVal.textContent = classes + (classes === 1 ? ' Class' : ' Classes');
     }
-
-    // Protection Valuation Index Math
-    let baseVal = 25000; // Startup default
-    if (scale === 'mid') baseVal = 95000;
-    if (scale === 'enterprise') baseVal = 350000;
-
-    // Multipliers
-    const classMultiplier = 1 + (classes - 1) * 0.15;
-    let riskMultiplier = 1.0;
-    if (riskLevel === 'medium') riskMultiplier = 1.25;
-    if (riskLevel === 'high') riskMultiplier = 1.6;
-
-    const totalProtectedValue = Math.round(baseVal * classMultiplier * riskMultiplier);
-
-    // Format currency
-    const formattedValue = new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
-    }).format(totalProtectedValue);
 
     // Infringement Risk Level & Recommendations
     let riskScore = classes * (riskLevel === 'high' ? 3 : riskLevel === 'medium' ? 2 : 1);
@@ -591,14 +570,6 @@ function initBrandEstimator() {
     }
 
     // Render results
-    if (valueDisplay) {
-      valueDisplay.style.opacity = '0.3';
-      setTimeout(() => {
-        valueDisplay.textContent = formattedValue;
-        valueDisplay.style.opacity = '1';
-      }, 100);
-    }
-
     if (riskBadge) {
       riskBadge.className = `risk-level-indicator risk-${computedRisk}`;
       riskBadge.innerHTML = `<i class="bi bi-shield-fill-exclamation"></i> ${riskBadgeText}`;
